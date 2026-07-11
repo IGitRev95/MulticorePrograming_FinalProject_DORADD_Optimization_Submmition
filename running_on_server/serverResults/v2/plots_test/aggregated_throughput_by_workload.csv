@@ -1,0 +1,9 @@
+YCSB_Workload,OptimizationType,TestCount,MeanThroughput(tx/s)
+no_cont,Baseline,5,314183.506660
+no_cont,A-READ_COALESCE,5,263219.554140
+no_cont,B-MVCC,5,304281.119720
+no_cont,C-RW_LEASE,5,337533.545900
+read_cont,Baseline,5,351264.554920
+read_cont,A-READ_COALESCE,5,292638.208520
+read_cont,B-MVCC,5,405138.974700
+read_cont,C-RW_LEASE,5,378344.292020

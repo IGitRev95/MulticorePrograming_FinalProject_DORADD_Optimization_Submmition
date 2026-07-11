@@ -1,0 +1,1153 @@
+Pulling image:
+final_sub_v2: Pulling from doocksxi95/multicore_prog_fp
+Digest: sha256:610daa88d56174838a21a361af0057324afc3c125e5e3f95b7ad7fc7bf5c7fec
+Status: Image is up to date for doocksxi95/multicore_prog_fp:final_sub_v2
+docker.io/doocksxi95/multicore_prog_fp:final_sub_v2
+Process exited with code: 0
+Running command:
+docker run --user root --rm --privileged doocksxi95/multicore_prog_fp:final_sub_v2 --run-ycsb true --run-tpcc false --explicit-core-count 80 --explicit-core-set 11-90 --ycsb-workload no_cont 
+--------------------------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running doradd benchmarks
+------------------------------------------------
+request arrival pattern: exp
+nano sec interval: 4000
+core count: 96
+usable budget: 168088570265 bytes
+YCSB current DB_SIZE: 10000000 (max safe 164148994)
+TPCC current warehouses: 1 (max safe 2)
+------------------------------------------------
+Building with RR variant flag: '<baseline>'
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /app/doradd/app/build
+[1/7] Generating tpcc_gen.cc
+[2/7] Building CXX object CMakeFiles/det_check.dir/det_check.cc.o
+[3/7] Linking CXX executable det_check
+[4/7] Building CXX object CMakeFiles/ycsb.dir/ycsb.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/ycsb.cc:3:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+[5/7] Linking CXX executable ycsb
+[6/7] Building CXX object CMakeFiles/tpcc.dir/tpcc_gen.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/tpcc_gen.cc:15:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+In file included from /app/doradd/app/tpcc/generator.hpp:5,
+                 from /app/doradd/app/tpcc_gen.cc:17:
+/app/doradd/app/tpcc/rand.hpp: In member function 'int Rand::generate_random_o_c_id()':
+/app/doradd/app/tpcc/rand.hpp:46:32: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<int*, vector<int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   46 |             std::random_shuffle(oc_id_vector.begin(), oc_id_vector.end());
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/chrono:48,
+                 from /app/doradd/app/../src/doradd/config.hpp:3,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:3:
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/doradd/app/tpcc/rand.hpp: In member function 'std::vector<unsigned int> Rand::make_permutation(int, int)':
+/app/doradd/app/tpcc/rand.hpp:57:28: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   57 |         std::random_shuffle(ret.begin(), ret.end());
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+[7/7] Linking CXX executable tpcc
+YCSB workload mode: no_cont
+generating w/ No contended accesses (~80% reads)
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running ycsb
+------------------------------------------------
+Running command:
++ taskset -c 11-90 ./ycsb -n 80 ../ycsb/gen-log/ycsb_uniform_no_cont.txt -i exp:4000
+allocated huge pages
+Hello deterministic world!
+Init and Run - Dispatcher Pipelines
+allocated huge pages
+@-0-@ announce batch size: 100000
+spawn - 249054.739510 tx/s
+exec  - 249054.739510 tx/s
+@@@@@
+@-1-@ announce batch size: 100000
+spawn - 249193.785216 tx/s
+exec  - 249193.785216 tx/s
+@@@@@
+@-2-@ announce batch size: 100000
+spawn - 238378.375435 tx/s
+exec  - 238378.375435 tx/s
+@@@@@
+@-3-@ announce batch size: 100000
+spawn - 262683.960336 tx/s
+exec  - 262683.960336 tx/s
+@@@@@
+@-4-@ announce batch size: 100000
+spawn - 249817.745464 tx/s
+exec  - 249817.745464 tx/s
+@@@@@
+@-5-@ announce batch size: 100000
+spawn - 249601.289396 tx/s
+exec  - 249601.289396 tx/s
+@@@@@
+@-6-@ announce batch size: 100000
+spawn - 250367.649245 tx/s
+exec  - 250367.649245 tx/s
+@@@@@
+@-7-@ announce batch size: 100000
+spawn - 249604.000134 tx/s
+exec  - 249604.000134 tx/s
+@@@@@
+@-8-@ announce batch size: 100000
+spawn - 249695.342343 tx/s
+exec  - 249695.342343 tx/s
+@@@@@
+terminate called without an active exception
+/app/run_benchmark_and_print_results_to_console.sh: line 218:    94 Aborted                 (core dumped) taskset -c "$explicit_core_set" ./ycsb -n "$explicit_core_count" ../ycsb/gen-log/ycsb_uniform_"$ycsb_workload".txt -i "$request_arrival_pattern:$nano_sec_interval"
++ set +x
+------------------------------------------------
+printing ycsb results to console
+
+Finish --- printing ycsb results to console
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+------Finished running------
+Process exited with code: 0
+Running command:
+docker run --user root --rm --privileged doocksxi95/multicore_prog_fp:final_sub_v2 --run-ycsb true --run-tpcc false --explicit-core-count 80 --explicit-core-set 11-90 --ycsb-workload read_cont 
+--------------------------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running doradd benchmarks
+------------------------------------------------
+request arrival pattern: exp
+nano sec interval: 4000
+core count: 96
+usable budget: 168047992217 bytes
+YCSB current DB_SIZE: 10000000 (max safe 164109367)
+TPCC current warehouses: 1 (max safe 2)
+------------------------------------------------
+Building with RR variant flag: '<baseline>'
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /app/doradd/app/build
+[1/7] Generating tpcc_gen.cc
+[2/7] Building CXX object CMakeFiles/det_check.dir/det_check.cc.o
+[3/7] Linking CXX executable det_check
+[4/7] Building CXX object CMakeFiles/ycsb.dir/ycsb.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/ycsb.cc:3:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+[5/7] Linking CXX executable ycsb
+[6/7] Building CXX object CMakeFiles/tpcc.dir/tpcc_gen.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/tpcc_gen.cc:15:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+In file included from /app/doradd/app/tpcc/generator.hpp:5,
+                 from /app/doradd/app/tpcc_gen.cc:17:
+/app/doradd/app/tpcc/rand.hpp: In member function 'int Rand::generate_random_o_c_id()':
+/app/doradd/app/tpcc/rand.hpp:46:32: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<int*, vector<int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   46 |             std::random_shuffle(oc_id_vector.begin(), oc_id_vector.end());
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/chrono:48,
+                 from /app/doradd/app/../src/doradd/config.hpp:3,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:3:
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/doradd/app/tpcc/rand.hpp: In member function 'std::vector<unsigned int> Rand::make_permutation(int, int)':
+/app/doradd/app/tpcc/rand.hpp:57:28: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   57 |         std::random_shuffle(ret.begin(), ret.end());
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+[7/7] Linking CXX executable tpcc
+YCSB workload mode: read_cont
+generating w/ contended accesses, read-heavy (~80% reads)
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running ycsb
+------------------------------------------------
+Running command:
++ taskset -c 11-90 ./ycsb -n 80 ../ycsb/gen-log/ycsb_uniform_read_cont.txt -i exp:4000
+allocated huge pages
+Hello deterministic world!
+Init and Run - Dispatcher Pipelines
+allocated huge pages
+@-0-@ announce batch size: 100000
+spawn - 249054.441154 tx/s
+exec  - 249054.441154 tx/s
+@@@@@
+@-1-@ announce batch size: 100000
+spawn - 249193.099661 tx/s
+exec  - 249193.099661 tx/s
+@@@@@
+@-2-@ announce batch size: 100000
+spawn - 249731.435692 tx/s
+exec  - 249731.435692 tx/s
+@@@@@
+@-3-@ announce batch size: 100000
+spawn - 250132.776731 tx/s
+exec  - 250132.776731 tx/s
+@@@@@
+@-4-@ announce batch size: 100000
+spawn - 187535.637031 tx/s
+exec  - 185373.416003 tx/s
+@@@@@
+@-5-@ announce batch size: 100000
+spawn - 373593.919974 tx/s
+exec  - 377901.457871 tx/s
+@@@@@
+@-6-@ announce batch size: 100000
+spawn - 250374.288906 tx/s
+exec  - 250374.288906 tx/s
+@@@@@
+@-7-@ announce batch size: 100000
+spawn - 249601.723011 tx/s
+exec  - 249601.723011 tx/s
+@@@@@
+@-8-@ announce batch size: 100000
+spawn - 249690.379560 tx/s
+exec  - 249690.379560 tx/s
+@@@@@
+terminate called without an active exception
+/app/run_benchmark_and_print_results_to_console.sh: line 218:    94 Aborted                 (core dumped) taskset -c "$explicit_core_set" ./ycsb -n "$explicit_core_count" ../ycsb/gen-log/ycsb_uniform_"$ycsb_workload".txt -i "$request_arrival_pattern:$nano_sec_interval"
++ set +x
+------------------------------------------------
+printing ycsb results to console
+
+Finish --- printing ycsb results to console
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+------Finished running------
+Process exited with code: 0
+Running command:
+docker run --user root --rm --privileged doocksxi95/multicore_prog_fp:final_sub_v2 --run-ycsb true --run-tpcc false --explicit-core-count 80 --explicit-core-set 11-90 --ycsb-workload no_cont --rr-flag -DRR_READ_COALESCE
+--------------------------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running doradd benchmarks
+------------------------------------------------
+request arrival pattern: exp
+nano sec interval: 4000
+core count: 96
+usable budget: 167994246758 bytes
+YCSB current DB_SIZE: 10000000 (max safe 164056881)
+TPCC current warehouses: 1 (max safe 2)
+------------------------------------------------
+Building with RR variant flag: '-DRR_READ_COALESCE'
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /app/doradd/app/build
+[1/7] Generating tpcc_gen.cc
+[2/7] Building CXX object CMakeFiles/det_check.dir/det_check.cc.o
+[3/7] Linking CXX executable det_check
+[4/7] Building CXX object CMakeFiles/ycsb.dir/ycsb.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/ycsb.cc:3:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+[5/7] Linking CXX executable ycsb
+[6/7] Building CXX object CMakeFiles/tpcc.dir/tpcc_gen.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/tpcc_gen.cc:15:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+In file included from /app/doradd/app/tpcc/generator.hpp:5,
+                 from /app/doradd/app/tpcc_gen.cc:17:
+/app/doradd/app/tpcc/rand.hpp: In member function 'int Rand::generate_random_o_c_id()':
+/app/doradd/app/tpcc/rand.hpp:46:32: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<int*, vector<int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   46 |             std::random_shuffle(oc_id_vector.begin(), oc_id_vector.end());
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/chrono:48,
+                 from /app/doradd/app/../src/doradd/config.hpp:3,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:3:
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/doradd/app/tpcc/rand.hpp: In member function 'std::vector<unsigned int> Rand::make_permutation(int, int)':
+/app/doradd/app/tpcc/rand.hpp:57:28: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   57 |         std::random_shuffle(ret.begin(), ret.end());
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+[7/7] Linking CXX executable tpcc
+YCSB workload mode: no_cont
+generating w/ No contended accesses (~80% reads)
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running ycsb
+------------------------------------------------
+Running command:
++ taskset -c 11-90 ./ycsb -n 80 ../ycsb/gen-log/ycsb_uniform_no_cont.txt -i exp:4000
+allocated huge pages
+Hello deterministic world!
+Init and Run - Dispatcher Pipelines
+allocated huge pages
+@-0-@ announce batch size: 100000
+spawn - 249052.113881 tx/s
+exec  - 249052.113881 tx/s
+@@@@@
+@-1-@ announce batch size: 100000
+spawn - 244346.779471 tx/s
+exec  - 244346.779471 tx/s
+@@@@@
+@-2-@ announce batch size: 100000
+spawn - 254792.415383 tx/s
+exec  - 254792.415383 tx/s
+@@@@@
+@-3-@ announce batch size: 100000
+spawn - 247486.949456 tx/s
+exec  - 247486.949456 tx/s
+@@@@@
+@-4-@ announce batch size: 100000
+spawn - 252543.354017 tx/s
+exec  - 252543.354017 tx/s
+@@@@@
+@-5-@ announce batch size: 100000
+spawn - 249593.568074 tx/s
+exec  - 249593.568074 tx/s
+@@@@@
+@-6-@ announce batch size: 100000
+spawn - 250372.442779 tx/s
+exec  - 250372.442779 tx/s
+@@@@@
+@-7-@ announce batch size: 100000
+spawn - 249603.313566 tx/s
+exec  - 249603.313566 tx/s
+@@@@@
+@-8-@ announce batch size: 100000
+spawn - 249687.415077 tx/s
+exec  - 249687.415077 tx/s
+@@@@@
+entire reqs are 1000000
+@-9-@ announce batch size: 100000
+spawn - 249530.248079 tx/s
+exec  - 249530.248079 tx/s
+@@@@@
+terminate called without an active exception
+------------------------------------------------
+printing ycsb results to console
+
+Finish --- printing ycsb results to console
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+------Finished running------
+/app/run_benchmark_and_print_results_to_console.sh: line 218:    93 Aborted                 (core dumped) taskset -c "$explicit_core_set" ./ycsb -n "$explicit_core_count" ../ycsb/gen-log/ycsb_uniform_"$ycsb_workload".txt -i "$request_arrival_pattern:$nano_sec_interval"
++ set +x
+Process exited with code: 0
+Running command:
+docker run --user root --rm --privileged doocksxi95/multicore_prog_fp:final_sub_v2 --run-ycsb true --run-tpcc false --explicit-core-count 80 --explicit-core-set 11-90 --ycsb-workload read_cont --rr-flag -DRR_READ_COALESCE
+--------------------------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running doradd benchmarks
+------------------------------------------------
+request arrival pattern: exp
+nano sec interval: 4000
+core count: 96
+usable budget: 168013423411 bytes
+YCSB current DB_SIZE: 10000000 (max safe 164075608)
+TPCC current warehouses: 1 (max safe 2)
+------------------------------------------------
+Building with RR variant flag: '-DRR_READ_COALESCE'
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /app/doradd/app/build
+[1/7] Generating tpcc_gen.cc
+[2/7] Building CXX object CMakeFiles/det_check.dir/det_check.cc.o
+[3/7] Linking CXX executable det_check
+[4/7] Building CXX object CMakeFiles/ycsb.dir/ycsb.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/ycsb.cc:3:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+[5/7] Linking CXX executable ycsb
+[6/7] Building CXX object CMakeFiles/tpcc.dir/tpcc_gen.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/tpcc_gen.cc:15:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+In file included from /app/doradd/app/tpcc/generator.hpp:5,
+                 from /app/doradd/app/tpcc_gen.cc:17:
+/app/doradd/app/tpcc/rand.hpp: In member function 'int Rand::generate_random_o_c_id()':
+/app/doradd/app/tpcc/rand.hpp:46:32: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<int*, vector<int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   46 |             std::random_shuffle(oc_id_vector.begin(), oc_id_vector.end());
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/chrono:48,
+                 from /app/doradd/app/../src/doradd/config.hpp:3,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:3:
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/doradd/app/tpcc/rand.hpp: In member function 'std::vector<unsigned int> Rand::make_permutation(int, int)':
+/app/doradd/app/tpcc/rand.hpp:57:28: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   57 |         std::random_shuffle(ret.begin(), ret.end());
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+[7/7] Linking CXX executable tpcc
+YCSB workload mode: read_cont
+generating w/ contended accesses, read-heavy (~80% reads)
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running ycsb
+------------------------------------------------
+Running command:
++ taskset -c 11-90 ./ycsb -n 80 ../ycsb/gen-log/ycsb_uniform_read_cont.txt -i exp:4000
+allocated huge pages
+Init and Run - Dispatcher Pipelines
+Hello deterministic world!
+allocated huge pages
+@-0-@ announce batch size: 100000
+spawn - 249054.293527 tx/s
+exec  - 249054.293527 tx/s
+@@@@@
+@-1-@ announce batch size: 100000
+spawn - 239964.762583 tx/s
+exec  - 239964.762583 tx/s
+@@@@@
+@-2-@ announce batch size: 100000
+spawn - 259738.109648 tx/s
+exec  - 259738.109648 tx/s
+@@@@@
+@-3-@ announce batch size: 100000
+spawn - 250158.210058 tx/s
+exec  - 250158.210058 tx/s
+@@@@@
+@-4-@ announce batch size: 100000
+spawn - 249812.982507 tx/s
+exec  - 249812.982507 tx/s
+@@@@@
+@-5-@ announce batch size: 100000
+spawn - 249601.376617 tx/s
+exec  - 249601.376617 tx/s
+@@@@@
+@-6-@ announce batch size: 100000
+spawn - 237065.146009 tx/s
+exec  - 237065.146009 tx/s
+@@@@@
+@-7-@ announce batch size: 100000
+spawn - 264400.550886 tx/s
+exec  - 264400.550886 tx/s
+@@@@@
+@-8-@ announce batch size: 100000
+spawn - 249691.454397 tx/s
+exec  - 249691.454397 tx/s
+@@@@@
+terminate called without an active exception
+/app/run_benchmark_and_print_results_to_console.sh: line 218:    94 Aborted                 (core dumped) taskset -c "$explicit_core_set" ./ycsb -n "$explicit_core_count" ../ycsb/gen-log/ycsb_uniform_"$ycsb_workload".txt -i "$request_arrival_pattern:$nano_sec_interval"
++ set +x
+------------------------------------------------
+printing ycsb results to console
+
+Finish --- printing ycsb results to console
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+------Finished running------
+Process exited with code: 0
+Running command:
+docker run --user root --rm --privileged doocksxi95/multicore_prog_fp:final_sub_v2 --run-ycsb true --run-tpcc false --explicit-core-count 80 --explicit-core-set 11-90 --ycsb-workload no_cont --rr-flag -DRR_MVCC
+--------------------------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running doradd benchmarks
+------------------------------------------------
+request arrival pattern: exp
+nano sec interval: 4000
+core count: 96
+usable budget: 168029302988 bytes
+YCSB current DB_SIZE: 10000000 (max safe 164091116)
+TPCC current warehouses: 1 (max safe 2)
+------------------------------------------------
+Building with RR variant flag: '-DRR_MVCC'
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /app/doradd/app/build
+[1/7] Generating tpcc_gen.cc
+[2/7] Building CXX object CMakeFiles/det_check.dir/det_check.cc.o
+[3/7] Linking CXX executable det_check
+[4/7] Building CXX object CMakeFiles/ycsb.dir/ycsb.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/ycsb.cc:3:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+[5/7] Linking CXX executable ycsb
+[6/7] Building CXX object CMakeFiles/tpcc.dir/tpcc_gen.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/tpcc_gen.cc:15:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+In file included from /app/doradd/app/tpcc/generator.hpp:5,
+                 from /app/doradd/app/tpcc_gen.cc:17:
+/app/doradd/app/tpcc/rand.hpp: In member function 'int Rand::generate_random_o_c_id()':
+/app/doradd/app/tpcc/rand.hpp:46:32: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<int*, vector<int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   46 |             std::random_shuffle(oc_id_vector.begin(), oc_id_vector.end());
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/chrono:48,
+                 from /app/doradd/app/../src/doradd/config.hpp:3,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:3:
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/doradd/app/tpcc/rand.hpp: In member function 'std::vector<unsigned int> Rand::make_permutation(int, int)':
+/app/doradd/app/tpcc/rand.hpp:57:28: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   57 |         std::random_shuffle(ret.begin(), ret.end());
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+[7/7] Linking CXX executable tpcc
+YCSB workload mode: no_cont
+generating w/ No contended accesses (~80% reads)
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running ycsb
+------------------------------------------------
+Running command:
++ taskset -c 11-90 ./ycsb -n 80 ../ycsb/gen-log/ycsb_uniform_no_cont.txt -i exp:4000
+allocated huge pages
+Hello deterministic world!
+Init and Run - Dispatcher Pipelines
+allocated huge pages
+@-0-@ announce batch size: 100000
+spawn - 249052.551172 tx/s
+exec  - 249052.551172 tx/s
+@@@@@
+@-1-@ announce batch size: 100000
+spawn - 249194.476363 tx/s
+exec  - 249194.476363 tx/s
+@@@@@
+@-2-@ announce batch size: 100000
+spawn - 249731.020337 tx/s
+exec  - 249731.020337 tx/s
+@@@@@
+@-3-@ announce batch size: 100000
+spawn - 250155.804540 tx/s
+exec  - 250155.804540 tx/s
+@@@@@
+@-4-@ announce batch size: 100000
+spawn - 249810.754614 tx/s
+exec  - 249810.754614 tx/s
+@@@@@
+@-5-@ announce batch size: 100000
+spawn - 249602.331693 tx/s
+exec  - 249602.331693 tx/s
+@@@@@
+@-6-@ announce batch size: 100000
+spawn - 250373.336063 tx/s
+exec  - 250373.336063 tx/s
+@@@@@
+@-7-@ announce batch size: 100000
+spawn - 249601.963493 tx/s
+exec  - 249601.963493 tx/s
+@@@@@
+@-8-@ announce batch size: 100000
+spawn - 249693.708219 tx/s
+exec  - 249693.708219 tx/s
+@@@@@
+entire reqs are 1000000
+@-9-@ announce batch size: 100000
+spawn - 249523.315648 tx/s
+exec  - 249523.315648 tx/s
+@@@@@
+terminate called without an active exception
+/app/run_benchmark_and_print_results_to_console.sh: line 218:    93 Aborted                 (core dumped) taskset -c "$explicit_core_set" ./ycsb -n "$explicit_core_count" ../ycsb/gen-log/ycsb_uniform_"$ycsb_workload".txt -i "$request_arrival_pattern:$nano_sec_interval"
++ set +x
+------------------------------------------------
+printing ycsb results to console
+
+Finish --- printing ycsb results to console
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+------Finished running------
+Process exited with code: 0
+Running command:
+docker run --user root --rm --privileged doocksxi95/multicore_prog_fp:final_sub_v2 --run-ycsb true --run-tpcc false --explicit-core-count 80 --explicit-core-set 11-90 --ycsb-workload read_cont --rr-flag -DRR_MVCC
+--------------------------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running doradd benchmarks
+------------------------------------------------
+request arrival pattern: exp
+nano sec interval: 4000
+core count: 96
+usable budget: 168019380428 bytes
+YCSB current DB_SIZE: 10000000 (max safe 164081426)
+TPCC current warehouses: 1 (max safe 2)
+------------------------------------------------
+Building with RR variant flag: '-DRR_MVCC'
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /app/doradd/app/build
+[1/7] Generating tpcc_gen.cc
+[2/7] Building CXX object CMakeFiles/det_check.dir/det_check.cc.o
+[3/7] Linking CXX executable det_check
+[4/7] Building CXX object CMakeFiles/ycsb.dir/ycsb.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/ycsb.cc:3:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+[5/7] Linking CXX executable ycsb
+[6/7] Building CXX object CMakeFiles/tpcc.dir/tpcc_gen.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/tpcc_gen.cc:15:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+In file included from /app/doradd/app/tpcc/generator.hpp:5,
+                 from /app/doradd/app/tpcc_gen.cc:17:
+/app/doradd/app/tpcc/rand.hpp: In member function 'int Rand::generate_random_o_c_id()':
+/app/doradd/app/tpcc/rand.hpp:46:32: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<int*, vector<int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   46 |             std::random_shuffle(oc_id_vector.begin(), oc_id_vector.end());
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/chrono:48,
+                 from /app/doradd/app/../src/doradd/config.hpp:3,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:3:
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/doradd/app/tpcc/rand.hpp: In member function 'std::vector<unsigned int> Rand::make_permutation(int, int)':
+/app/doradd/app/tpcc/rand.hpp:57:28: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   57 |         std::random_shuffle(ret.begin(), ret.end());
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+[7/7] Linking CXX executable tpcc
+YCSB workload mode: read_cont
+generating w/ contended accesses, read-heavy (~80% reads)
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running ycsb
+------------------------------------------------
+Running command:
++ taskset -c 11-90 ./ycsb -n 80 ../ycsb/gen-log/ycsb_uniform_read_cont.txt -i exp:4000
+allocated huge pages
+Init and Run - Dispatcher Pipelines
+Hello deterministic world!
+allocated huge pages
+@-0-@ announce batch size: 100000
+spawn - 249051.119593 tx/s
+exec  - 249051.119593 tx/s
+@@@@@
+@-1-@ announce batch size: 100000
+spawn - 249197.109962 tx/s
+exec  - 249197.109962 tx/s
+@@@@@
+@-2-@ announce batch size: 100000
+spawn - 249730.322468 tx/s
+exec  - 249730.322468 tx/s
+@@@@@
+@-3-@ announce batch size: 100000
+spawn - 250154.320200 tx/s
+exec  - 250154.320200 tx/s
+@@@@@
+@-4-@ announce batch size: 100000
+spawn - 249819.371226 tx/s
+exec  - 249819.371226 tx/s
+@@@@@
+@-5-@ announce batch size: 100000
+spawn - 249594.537418 tx/s
+exec  - 249594.537418 tx/s
+@@@@@
+@-6-@ announce batch size: 100000
+spawn - 250376.380171 tx/s
+exec  - 250376.380171 tx/s
+@@@@@
+@-7-@ announce batch size: 100000
+spawn - 249599.781103 tx/s
+exec  - 249599.781103 tx/s
+@@@@@
+@-8-@ announce batch size: 100000
+spawn - 236824.238798 tx/s
+exec  - 234084.209755 tx/s
+@@@@@
+terminate called without an active exception
+/app/run_benchmark_and_print_results_to_console.sh: line 218:    94 Aborted                 (core dumped) taskset -c "$explicit_core_set" ./ycsb -n "$explicit_core_count" ../ycsb/gen-log/ycsb_uniform_"$ycsb_workload".txt -i "$request_arrival_pattern:$nano_sec_interval"
++ set +x
+------------------------------------------------
+printing ycsb results to console
+
+Finish --- printing ycsb results to console
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+------Finished running------
+Process exited with code: 0
+Running command:
+docker run --user root --rm --privileged doocksxi95/multicore_prog_fp:final_sub_v2 --run-ycsb true --run-tpcc false --explicit-core-count 80 --explicit-core-set 11-90 --ycsb-workload no_cont --rr-flag -DRR_RW_LEASE
+--------------------------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running doradd benchmarks
+------------------------------------------------
+request arrival pattern: exp
+nano sec interval: 4000
+core count: 96
+usable budget: 168011411046 bytes
+YCSB current DB_SIZE: 10000000 (max safe 164073643)
+TPCC current warehouses: 1 (max safe 2)
+------------------------------------------------
+Building with RR variant flag: '-DRR_RW_LEASE'
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /app/doradd/app/build
+[1/7] Generating tpcc_gen.cc
+[2/7] Building CXX object CMakeFiles/det_check.dir/det_check.cc.o
+[3/7] Linking CXX executable det_check
+[4/7] Building CXX object CMakeFiles/ycsb.dir/ycsb.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/ycsb.cc:3:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+[5/7] Linking CXX executable ycsb
+[6/7] Building CXX object CMakeFiles/tpcc.dir/tpcc_gen.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/tpcc_gen.cc:15:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+In file included from /app/doradd/app/tpcc/generator.hpp:5,
+                 from /app/doradd/app/tpcc_gen.cc:17:
+/app/doradd/app/tpcc/rand.hpp: In member function 'int Rand::generate_random_o_c_id()':
+/app/doradd/app/tpcc/rand.hpp:46:32: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<int*, vector<int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   46 |             std::random_shuffle(oc_id_vector.begin(), oc_id_vector.end());
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/chrono:48,
+                 from /app/doradd/app/../src/doradd/config.hpp:3,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:3:
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/doradd/app/tpcc/rand.hpp: In member function 'std::vector<unsigned int> Rand::make_permutation(int, int)':
+/app/doradd/app/tpcc/rand.hpp:57:28: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   57 |         std::random_shuffle(ret.begin(), ret.end());
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+[7/7] Linking CXX executable tpcc
+YCSB workload mode: no_cont
+generating w/ No contended accesses (~80% reads)
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running ycsb
+------------------------------------------------
+Running command:
++ taskset -c 11-90 ./ycsb -n 80 ../ycsb/gen-log/ycsb_uniform_no_cont.txt -i exp:4000
+allocated huge pages
+Hello deterministic world!
+Init and Run - Dispatcher Pipelines
+allocated huge pages
+@-0-@ announce batch size: 100000
+spawn - 249053.750783 tx/s
+exec  - 249053.750783 tx/s
+@@@@@
+@-1-@ announce batch size: 100000
+spawn - 249193.448647 tx/s
+exec  - 249193.448647 tx/s
+@@@@@
+@-2-@ announce batch size: 100000
+spawn - 249727.990030 tx/s
+exec  - 249727.990030 tx/s
+@@@@@
+@-3-@ announce batch size: 100000
+spawn - 250157.834584 tx/s
+exec  - 250157.834584 tx/s
+@@@@@
+@-4-@ announce batch size: 100000
+spawn - 249818.850730 tx/s
+exec  - 249818.850730 tx/s
+@@@@@
+@-5-@ announce batch size: 100000
+spawn - 249594.738639 tx/s
+exec  - 249594.738639 tx/s
+@@@@@
+@-6-@ announce batch size: 100000
+spawn - 250373.393735 tx/s
+exec  - 250373.393735 tx/s
+@@@@@
+@-7-@ announce batch size: 100000
+spawn - 249598.417634 tx/s
+exec  - 249598.417634 tx/s
+@@@@@
+@-8-@ announce batch size: 100000
+spawn - 249696.468349 tx/s
+exec  - 249696.468349 tx/s
+@@@@@
+terminate called without an active exception
+/app/run_benchmark_and_print_results_to_console.sh: line 218:    94 Aborted                 (core dumped) taskset -c "$explicit_core_set" ./ycsb -n "$explicit_core_count" ../ycsb/gen-log/ycsb_uniform_"$ycsb_workload".txt -i "$request_arrival_pattern:$nano_sec_interval"
++ set +x
+------------------------------------------------
+printing ycsb results to console
+
+Finish --- printing ycsb results to console
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+------Finished running------
+Process exited with code: 0
+Running command:
+docker run --user root --rm --privileged doocksxi95/multicore_prog_fp:final_sub_v2 --run-ycsb true --run-tpcc false --explicit-core-count 80 --explicit-core-set 11-90 --ycsb-workload read_cont --rr-flag -DRR_RW_LEASE
+--------------------------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running doradd benchmarks
+------------------------------------------------
+request arrival pattern: exp
+nano sec interval: 4000
+core count: 96
+usable budget: 168007999078 bytes
+YCSB current DB_SIZE: 10000000 (max safe 164070311)
+TPCC current warehouses: 1 (max safe 2)
+------------------------------------------------
+Building with RR variant flag: '-DRR_RW_LEASE'
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /app/doradd/app/build
+[1/7] Generating tpcc_gen.cc
+[2/7] Building CXX object CMakeFiles/det_check.dir/det_check.cc.o
+[3/7] Linking CXX executable det_check
+[4/7] Building CXX object CMakeFiles/ycsb.dir/ycsb.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/ycsb.cc:3:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+[5/7] Linking CXX executable ycsb
+[6/7] Building CXX object CMakeFiles/tpcc.dir/tpcc_gen.cc.o
+In file included from /app/doradd/app/../src/doradd/dispatcher.hpp:6,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:4,
+                 from /app/doradd/app/tpcc_gen.cc:15:
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: warning: use of 'std::hardware_destructive_interference_size' [-Winterference-size]
+  212 |       std::hardware_destructive_interference_size;
+      |       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: its value can vary between compiler versions or with different '-mtune' or '-mcpu' flags
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: if this use is part of a public ABI, change it to instead use a constant variable you define
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: the default value for the current CPU tuning is 64 bytes
+/app/doradd/app/../external/SPSCQueue/include/rigtorp/SPSCQueue.h:212:12: note: you can stabilize this value with '--param hardware_destructive_interference_size=64', or disable this warning with '-Wno-interference-size'
+In file included from /app/doradd/app/tpcc/generator.hpp:5,
+                 from /app/doradd/app/tpcc_gen.cc:17:
+/app/doradd/app/tpcc/rand.hpp: In member function 'int Rand::generate_random_o_c_id()':
+/app/doradd/app/tpcc/rand.hpp:46:32: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<int*, vector<int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   46 |             std::random_shuffle(oc_id_vector.begin(), oc_id_vector.end());
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/chrono:48,
+                 from /app/doradd/app/../src/doradd/config.hpp:3,
+                 from /app/doradd/app/../src/doradd/pipeline.hpp:3:
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/doradd/app/tpcc/rand.hpp: In member function 'std::vector<unsigned int> Rand::make_permutation(int, int)':
+/app/doradd/app/tpcc/rand.hpp:57:28: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   57 |         std::random_shuffle(ret.begin(), ret.end());
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+[7/7] Linking CXX executable tpcc
+YCSB workload mode: read_cont
+generating w/ contended accesses, read-heavy (~80% reads)
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+running ycsb
+------------------------------------------------
+Running command:
++ taskset -c 11-90 ./ycsb -n 80 ../ycsb/gen-log/ycsb_uniform_read_cont.txt -i exp:4000
+allocated huge pages
+Hello deterministic world!
+Init and Run - Dispatcher Pipelines
+allocated huge pages
+@-0-@ announce batch size: 100000
+spawn - 34010.461519 tx/s
+exec  - 33616.284212 tx/s
+@@@@@
+@-1-@ announce batch size: 100000
+spawn - 253778.725249 tx/s
+exec  - 253773.649674 tx/s
+@@@@@
+@-2-@ announce batch size: 100000
+spawn - 662902.792995 tx/s
+exec  - 662942.567163 tx/s
+@@@@@
+@-3-@ announce batch size: 100000
+spawn - 667343.646756 tx/s
+exec  - 667370.340502 tx/s
+@@@@@
+@-4-@ announce batch size: 100000
+spawn - 667181.089974 tx/s
+exec  - 667181.089974 tx/s
+@@@@@
+@-5-@ announce batch size: 100000
+spawn - 652128.207362 tx/s
+exec  - 652128.207362 tx/s
+@@@@@
+entire reqs are 1000000
+@-6-@ announce batch size: 100000
+spawn - 311157.921432 tx/s
+exec  - 311114.359323 tx/s
+@@@@@
+@-7-@ announce batch size: 100000
+spawn - 639272.317855 tx/s
+exec  - 639342.637810 tx/s
+@@@@@
+@-8-@ announce batch size: 100000
+spawn - 645476.557731 tx/s
+exec  - 645444.283903 tx/s
+@@@@@
+terminate called without an active exception
+/app/run_benchmark_and_print_results_to_console.sh: line 218:    94 Aborted                 (core dumped) taskset -c "$explicit_core_set" ./ycsb -n "$explicit_core_count" ../ycsb/gen-log/ycsb_uniform_"$ycsb_workload".txt -i "$request_arrival_pattern:$nano_sec_interval"
++ set +x
+------------------------------------------------
+printing ycsb results to console
+
+Finish --- printing ycsb results to console
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+-------------------!!!!!!----------------------
+------Finished running------
+Process exited with code: 0

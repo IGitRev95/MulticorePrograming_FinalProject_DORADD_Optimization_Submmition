@@ -1,0 +1,19 @@
+# Ignore Git directories
+.git
+.github
+.vscode
+
+# Ignore local build directories
+doradd/app/build/
+doradd/app/build-dbg/
+
+# Ignore generated binaries and huge log files
+doradd/app/ycsb/gen-log/generator
+doradd/app/ycsb/gen-log/*.txt
+doradd/app/tpcc/gen-log/*.txt
+doradd/app/tpcc/gen-log/__pycache__/
+
+# Ignore other local artifacts and results
+ResultsAnalysis/
+prod/*.log
+prod/*.tmp

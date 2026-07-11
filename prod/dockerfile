@@ -1,0 +1,44 @@
+# Use the latest Ubuntu Long Term Support (LTS) version
+FROM ubuntu:24.04
+
+# Prevent interactive prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Update system packages and install basic utilities
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    ca-certificates \
+    python3 \
+    python3-venv \
+    pkg-config \
+    libssl-dev \
+    clang \
+    libclang-dev \
+    build-essential \
+    ninja-build \
+    cmake \
+    cpufrequtils \
+    htop \
+    python3-pip \
+    m4 \
+    gdb \
+    nano \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --no-cache-dir --break-system-packages numpy 
+
+# Set up a working directory
+WORKDIR /app
+
+# Copy the entrypoint script
+COPY prod/run_benchmark_and_print_results_to_console.sh /app/
+RUN chmod +x /app/run_benchmark_and_print_results_to_console.sh
+
+
+# Define the default command when starting the container.
+ENTRYPOINT ["/bin/bash", "/app/run_benchmark_and_print_results_to_console.sh"]
+
+# Copy the benchmark script and the doradd repository
+COPY doradd /app/doradd
+

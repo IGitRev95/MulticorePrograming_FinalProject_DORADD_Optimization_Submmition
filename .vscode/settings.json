@@ -1,0 +1,5 @@
+{
+    "cmake.ignoreCMakeListsMissing": true,
+    
+    "C_Cpp.default.defines": ["RPC_LATENCY","LOG_LATENCY"]
+}
